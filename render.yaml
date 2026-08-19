@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pdfcraft
+    runtime: docker
+    plan: starter          # or "free" if you want to test first
+    region: oregon         # pick nearest to your users
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: ""      # uses the Dockerfile's own CMD (nginx)
+    envVars:
+      - key: BASE_PATH
+        value: ""          # set to "/pdfcraft" only if serving under a subpath
+    healthCheckPath: /
+    autoDeployTrigger: commit
